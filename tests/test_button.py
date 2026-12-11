@@ -176,3 +176,27 @@ async def test_bazarr_subtitle_search_covers_series_and_movies(
 
     mock_series.assert_awaited_once_with(action="search-wanted")
     mock_movies.assert_awaited_once_with(action="search-wanted")
+
+
+async def test_prowlarr_sync_indexers_uses_application_indexer_sync(
+    hass: HomeAssistant,
+) -> None:
+    """
+    Prowlarr's indexer sync command is ``ApplicationIndexerSync``.
+
+    The button previously sent ``AppIndexerSync``, which does not match any
+    Prowlarr command class and fails with ``Sequence contains no matching element``.
+    """
+    buttons, client = await _build_buttons(hass, "Prowlarr")
+    sync_button = next(
+        b for b in buttons if b.entity_description.key == "sync_indexers"
+    )
+
+    with patch.object(
+        client.http_utils, "request", new=AsyncMock(return_value={})
+    ) as mock_request:
+        await sync_button.async_press()
+
+    mock_request.assert_awaited_once_with(
+        "command", method="POST", json_data={"name": "ApplicationIndexerSync"}
+    )

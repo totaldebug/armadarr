@@ -48,6 +48,7 @@
       </ul>
     </li>
     <li><a href="#features">Features</a></li>
+    <li><a href="#compatibility">Compatibility</a></li>
     <li><a href="#installation">Installation</a></li>
     <li><a href="#configuration">Configuration</a></li>
     <li><a href="#services">Services</a></li>
@@ -113,6 +114,17 @@ For the best results, it is recommended to use the [Armadarr Card](https://githu
 ### Events
 - **`armadarr_history_event`**: Fired when a new record appears in the application history (e.g., download completed, grabbed, failed).
   - **Payload**: `app_type`, `entry_id`, `event_type`, `source_title`, `date`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- COMPATIBILITY -->
+## Compatibility
+
+| Armadarr Version | Home Assistant Version | Validation Engine | Notes |
+| --- | --- | --- | --- |
+| `>= 0.5.0` | `>= 2026.10.0` | `probatio` | Migrated config flow and service schemas to `probatio` |
+| `0.3.0 – 0.4.1` | `2026.6.0 – 2026.9.x` | `voluptuous` | Legacy `voluptuous` schemas; upgrade to `>= 0.5.0` on HA `2026.10+` |
+| `0.1.0 – 0.2.0` | `>= 2026.3.2` | `voluptuous` | Initial releases |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
