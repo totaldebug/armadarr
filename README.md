@@ -2,7 +2,7 @@
 
 [![Release][release-shield]][release-url]
 [![Stargazers][stars-shield]][stars-url]
-![codecov][codecov-shield]
+[![Open in Marketplace][hacs-shield]][hacs-url]
 
 ![GitHub last release date][gh-last-release-date]
 ![GitHub last commit][gh-last-commit]
@@ -11,7 +11,7 @@
 [![Forks][forks-shield]][forks-url]
 [![Issues][issues-shield]][issues-url]
 
-[![Lines of code][lines]][lines-url]
+![codecov][codecov-shield]
 ![Code size][code-size]
 
 [![MIT License][license-shield]][license-url]
@@ -31,14 +31,14 @@
   <h3 align="center">Armadarr</h3>
 
   <p align="center">
-    Armadarr: Providing the firepower for your media empire.
+    Providing the firepower for your media empire.
   </p>
-    <br />
     <br />
     <a href="https://github.com/totaldebug/armadarr/issues/new?assignees=&labels=type%2Fbug&template=bug.yml">Report Bug</a>
     ·
     <a href="https://github.com/totaldebug/armadarr/issues/new?assignees=&labels=type%2Ffeature&template=feature_request.yml">Request Feature</a>
-
+    ·
+    <a href="https://github.com/totaldebug/armadarr/discussions">Discussions</a>
 </div>
 
 <!-- TABLE OF CONTENTS -->
@@ -51,12 +51,14 @@
         <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
+    <li><a href="#getting-started">Getting Started</a></li>
     <li><a href="#features">Features</a></li>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#configuration">Configuration</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#blueprints">Blueprints</a></li>
-    <li><a href="#usage-tips">Usage Tips</a></li>
+    <li><a href="#compatibility">Compatibility</a></li>
+    <li><a href="#services--blueprints">Services &amp; Blueprints</a></li>
+    <li><a href="#troubleshooting--bug-reports">Troubleshooting &amp; Bug Reports</a></li>
+    <li><a href="#development">Development</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#sponsor">Sponsor</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -67,132 +69,146 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-Armadarr is a comprehensive Home Assistant integration for managing your "*Arr" applications (Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr, and Whisparr). It provides sensors, binary sensors, buttons, and a calendar to monitor and control your media management stack.
+**Armadarr** is a comprehensive Home Assistant integration for managing your `*Arr` applications (Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr, Whisparr, and Dispatcharr) from a single, unified integration.
 
-For the best results, it is recommended to use the [Armadarr Card](https://github.com/totaldebug/armadarr-card) alongside this integration.
+* **One integration for the full `*Arr` stack** - monitor queues, disk space, health warnings, libraries, and upcoming releases across multiple apps and instances (such as Sonarr and Sonarr-4K).
+* **Powered by [pyarr](https://github.com/totaldebug/pyarr)** - uses async API clients tailored to each application so entities, buttons, and actions only expose what each app actually supports.
+* **Dashboard & automation ready** - fires history events, exposes a Home Assistant calendar, and ships ready-made script blueprints for searching and adding media.
+
+> Want rich upcoming and wanted media cards on your dashboard?
+> Pair this integration with the companion [Armadarr Card](https://github.com/totaldebug/armadarr-card).
+> Looking to search and request media straight from Lovelace?
+> Check out the included [script blueprints](blueprints/README.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Built With
 
-[![python][python]][python-url]
-[![Home Assistant][home-assistant]][home-assistant-url]
+[![Python][python-shield]][python-url]
+[![Home Assistant][ha-shield]][ha-url]
+[![pyarr][pyarr-shield]][pyarr-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- FEATURES -->
+<!-- GETTING STARTED -->
+## Getting Started
+
+[![Open in Home Assistant - Add to Marketplace][my-hacs-shield]][hacs-url]
+
+1. Click the **Open in Home Assistant** button above, or add `https://github.com/totaldebug/armadarr` manually as a custom **Integration** repository in HACS / Marketplace.
+2. Download **Armadarr** and restart Home Assistant.
+3. Add the integration from **Settings -> Devices & Services -> Add Integration -> Armadarr** and enter:
+   * **App Type:** Select the application (Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr, Whisparr, or Dispatcharr).
+   * **URL:** Full URL of your instance (e.g. `http://192.168.1.10:8989`).
+   * **API Key:** Found in your application settings under **General**.
+   * **Verify SSL:** Uncheck if using self-signed certificates.
+   * **Upcoming Days / Wanted Count:** Optional display limits shown for media apps (`Sonarr`, `Radarr`, `Lidarr`, `Readarr`, `Whisparr`).
+
+<details>
+  <summary>Manual Installation</summary>
+
+1. Download the `custom_components/armadarr` folder from this repository.
+2. Copy it into your Home Assistant `config/custom_components/` directory.
+3. Restart Home Assistant and configure via **Settings -> Devices & Services**.
+
+</details>
+
+Useful guides:
+
+* [Script Blueprints Guide](blueprints/README.md)
+* [Companion Armadarr Card](https://github.com/totaldebug/armadarr-card)
+* [Brand & Logo Assets](assets/branding/README.md)
+* [Release Notes](https://github.com/totaldebug/armadarr/releases)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ## Features
 
+### What Sets Armadarr Apart
+
+* **Unified Multi-Instance Management:** Add as many instances of any supported `*Arr` app as you run (e.g. separate HD and 4K Sonarr/Radarr instances) by repeating the config flow.
+* **App-Aware Entities & Validation:** Sensors, binary sensors, buttons, and services adapt automatically to each app's API capabilities, and calling a service against a mismatched entry returns a clear error naming the mismatch.
+* **Real-Time History Events:** Emits `armadarr_history_event` on the Home Assistant event bus whenever a new record appears in application history (grabbed, downloaded, failed, etc.) with `app_type`, `entry_id`, `event_type`, `source_title`, and `date`.
+* **Built-In Upcoming Media Calendar:** Surfaces air dates and release dates directly in the Home Assistant calendar, with enhanced Sonarr titles combining show and episode names (e.g. `"The Mandalorian - Chapter 1"`).
+* **Dashboard & Blueprint Ecosystem:** Works seamlessly with [Armadarr Card](https://github.com/totaldebug/armadarr-card) and ships dynamic [script blueprints](blueprints/README.md) that populate quality profiles, metadata profiles, and root folders automatically.
+
+### Core Capabilities
+
+* **Sensors:**
+  * **Queue Size:** Number of items currently in the download queue.
+  * **Health Warnings:** Count of active system health warnings.
+  * **Disk Space:** Real-time free space monitoring for all configured root folders.
+  * **Content Counts:** Total Series, Movies, Artists, Authors, Indexers, or Dispatcharr resources.
+  * **Missing & Unmonitored Items:** Track missing episodes/movies and unmonitored library entries.
+  * **Indexer Errors:** *(Prowlarr only)* Count of indexers with connection errors.
+* **Binary Sensors:**
+  * **Connectivity:** Monitors whether the application instance is reachable.
+  * **Update Available:** Alerts when a newer version is available *(sourced from the app's update endpoint; not offered for Bazarr or Dispatcharr)*.
+* **Buttons:**
+  * **Restart Application:** Remotely restart the service *(not offered for Dispatcharr)*.
+  * **Backup Now:** Trigger an immediate system backup *(not offered for Bazarr)*.
+  * **Sync App Indexers:** *(Prowlarr only)* Trigger an indexer sync to connected apps.
+  * **Reload Plugins:** *(Dispatcharr only)* Reload installed plugins.
+  * **Search Missing Subtitles:** *(Bazarr only)* Search for all wanted series and movie subtitles.
+* **Calendar:**
+  * **Upcoming Media:** Displays upcoming episodes, movies, albums, and books directly in Home Assistant's Calendar view.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Compatibility
+
+### Home Assistant Versions
+
+| Armadarr Version | HA Version | Notes |
+| --- | --- | --- |
+| v0.4.0+ | 2026.3.2 Upwards | Minimum supported Home Assistant version (`hacs.json`); requires HACS `2.0.5+`. |
+
 ### Supported Applications
-- **Sonarr**: TV series management.
-- **Radarr / Whisparr**: Movie management.
-- **Lidarr**: Music management.
-- **Readarr**: Book management.
-- **Prowlarr**: Indexer management.
-- **Bazarr**: Subtitle management.
 
-### Platforms & Entities
-- **Sensors**:
-  - **Queue Size**: Number of items currently in the download queue.
-  - **Health Warnings**: Count of active system health warnings.
-  - **Disk Space**: Real-time free space monitoring for all configured root folders.
-  - **Content Counts**: Total number of Series, Movies, Artists, Authors, or Indexers.
-  - **Missing Items**: Total number of missing episodes, movies, etc.
-  - **Unmonitored Items**: Total number of unmonitored items in your library.
-  - **Indexer Errors**: (Prowlarr only) Count of indexers with connection errors.
-- **Binary Sensors**:
-  - **Connectivity**: Monitor if the application is reachable.
-  - **Update Available**: Alerts when a new version of the application is available.
-    Sourced from the application's update endpoint, so not offered for Bazarr or Dispatcharr, which do not have one.
-- **Buttons**:
-  - **Restart Application**: Remotely restart the service. Not offered for Dispatcharr, which has no restart endpoint.
-  - **Backup Now**: Trigger an immediate system backup. Not offered for Bazarr, which has no backup endpoint.
-  - **Sync App Indexers**: (Prowlarr only) Trigger a sync of indexers to applications.
-  - **Reload Plugins**: (Dispatcharr only) Reload the installed plugins.
-  - **Search Missing Subtitles**: (Bazarr only) Search for every wanted series and movie subtitle.
-- **Calendar**:
-  - **Upcoming Media**: View upcoming air dates and release dates directly in the Home Assistant calendar.
-  - **Enhanced Titles**: Sonarr events show both the Show Name and Episode Title (e.g., "The Mandalorian - Chapter 1").
-
-### Events
-- **`armadarr_history_event`**: Fired when a new record appears in the application history (e.g., download completed, grabbed, failed).
-  - **Payload**: `app_type`, `entry_id`, `event_type`, `source_title`, `date`.
+| Application | Domain / Role | Notes |
+| --- | --- | --- |
+| **Sonarr** | TV series management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
+| **Radarr** | Movie management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
+| **Whisparr** | Movie management | Same movie sensor, calendar, and `add_movie` / `lookup_movie` capabilities as Radarr. |
+| **Lidarr** | Music management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
+| **Readarr** | Book management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
+| **Prowlarr** | Indexer management | Indexer stats, indexer errors sensor, `Sync App Indexers` button, `sync_indexers` service. |
+| **Bazarr** | Subtitle management | Subtitle sensors and `Search Missing Subtitles` button (no update or backup endpoints). |
+| **Dispatcharr** | Stream / EPG / plugin management | Stream, channel, EPG, M3U, and plugin controls (`refresh_m3u`, `refresh_epg`, `run_plugin`, `proxy_action`). |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- INSTALLATION -->
-## Installation
+## Services & Blueprints
 
-### Option 1: HACS (Recommended)
-1. Ensure [HACS](https://hacs.xyz/) is installed.
-2. Go to **HACS** > **Integrations**.
-3. Click the three dots in the top right and select **Custom repositories**.
-4. Add `https://github.com/totaldebug/armadarr` with category `Integration`.
-5. Click **Add**, then find **Armadarr** in the list and click **Download**.
-6. Restart Home Assistant.
+Actions are registered conditionally based on the application types you have configured.
 
-### Option 2: Manual
-1. Download the `custom_components/armadarr` folder from this repository.
-2. Copy the folder into your Home Assistant `config/custom_components/` directory.
-3. Restart Home Assistant.
+### Common Actions
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+* **`armadarr.system_task`** - Execute any system command or scheduled task by name (e.g. `RssSync`, `Backup`) or numeric task ID.
+* **`armadarr.search_missing`** - Trigger an app-aware search for missing media.
+* **`armadarr.search_item`** - Trigger a search for a specific episode, movie, artist, or author by `item_id`.
+* **`armadarr.delete_queue_item`** - Remove an item from the download queue by `item_id`.
+* **`armadarr.get_config_data`** - Retrieve quality profiles, metadata profiles, and root folders for an instance.
 
-<!-- CONFIGURATION -->
-## Configuration
-1. In Home Assistant, go to **Settings** > **Devices & Services**.
-2. Click **Add Integration** and search for **Armadarr**.
-3. Fill in the required information:
-   - **App Type**: Select the application (e.g., Sonarr).
-   - **URL**: The full URL of your instance (e.g., `http://192.168.1.10:8989`).
-   - **API Key**: Found in the application's settings under **General**.
-   - **Verify SSL**: Uncheck if using self-signed certificates.
+### Media Management & Lookup Actions
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+Add actions automatically look up an item by title when an external ID is omitted; if multiple matches are returned, an error lists the available options.
 
-<!-- SERVICES -->
-## Services
+* **Add Media:** `armadarr.add_series` (Sonarr), `armadarr.add_movie` (Radarr / Whisparr), `armadarr.add_artist` (Lidarr), `armadarr.add_author` (Readarr).
+* **Lookup Media:** `armadarr.lookup_series` (TheTVDB), `armadarr.lookup_movie` (TMDB), `armadarr.lookup_artist` (MusicBrainz), `armadarr.lookup_author` (Readarr).
 
-Armadarr provides several services to control your applications. Services are conditionally registered based on the application types you have configured.
+### App-Specific Actions
 
-### Common Services
-- **`armadarr.system_task`**: Execute any system command or scheduled task.
-  - `task`: The command name (e.g., `RssSync`) or numeric Task ID (e.g., `1`).
-- **`armadarr.search_missing`**: Trigger a search for missing media (app-aware).
-- **`armadarr.delete_queue_item`**: Remove an item from the download queue.
-  - `item_id`: The ID of the item in the queue.
-- **`armadarr.get_upcoming_media`**: Retrieve a list of upcoming media with full metadata (posters, summaries, etc.) for use in dashboards or notifications.
+* **Prowlarr / Dispatcharr:** `armadarr.sync_indexers`
+* **Dispatcharr:** `armadarr.refresh_m3u`, `armadarr.refresh_epg`, `armadarr.run_plugin`, `armadarr.proxy_action` (`change_stream`, `next_stream`, `stop_stream`).
 
-### Media Management Services
-These services allow you to add new content to your library. If an ID is not provided, the integration will attempt to look up the item by title. If multiple matches are found, an error will be raised listing the options.
+### Script Blueprints
 
-Services check the app type of the entry they are given, so calling one against the wrong instance - `add_series` on a Radarr entry, for example - fails with a message naming the mismatch rather than an internal error.
+Ready-made [Home Assistant script blueprints](blueprints/README.md) let you search for and add media to Sonarr, Radarr, Lidarr, and Readarr straight from a dashboard, dynamically populating quality profiles, metadata profiles, and root folders with no hardcoded IDs.
 
-- **`armadarr.add_series`**: Add a new series to Sonarr.
-- **`armadarr.add_movie`**: Add a new movie to Radarr or Whisparr.
-- **`armadarr.add_artist`**: Add a new artist to Lidarr.
-- **`armadarr.add_author`**: Add a new author to Readarr.
+Import any blueprint via **Settings -> Automations & scenes -> Blueprints -> Import Blueprint**, for example:
 
-### Lookup Services
-These services return the raw search results from the application, useful for finding IDs programmatically.
-
-- **`armadarr.lookup_series`**: Search for series on TheTVDB.
-- **`armadarr.lookup_movie`**: Search for movies on TMDB.
-- **`armadarr.lookup_artist`**: Search for artists on MusicBrainz.
-- **`armadarr.lookup_author`**: Search for authors on Readarr.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- BLUEPRINTS -->
-## Blueprints
-
-Ready-made [Home Assistant script blueprints](blueprints/README.md) let you search for and add media to Sonarr, Radarr, Lidarr, and Readarr straight from a dashboard, building on the lookup and add services above.
-Quality profiles and root folders are populated dynamically from each instance, so there are no IDs to hardcode.
-Metadata profiles are populated for Lidarr and Readarr, the two apps that have them.
-
-Import a blueprint via **Settings** > **Automations & scenes** > **Blueprints** > **Import Blueprint** using its raw URL, for example:
-
-```
+```text
 https://github.com/totaldebug/armadarr/blob/main/blueprints/script/armadarr/lookup_series.yaml
 ```
 
@@ -200,26 +216,77 @@ See the [blueprints guide](blueprints/README.md) for the full list, helper setup
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- USAGE TIPS -->
-## Usage Tips
-- **Multiple Instances**: You can add multiple instances of the same app type (e.g., Sonarr and Sonarr-4K) by repeating the configuration flow.
-- **Calendar**: Use the built-in Calendar card to see what's airing soon.
-- **Automation**: Use the `armadarr_history_event` to trigger notifications when a download completes.
-- **Dashboards**: For the best results, use the [Armadarr Card][armadarr-card-url] to display your media queue and upcoming items directly in your Home Assistant dashboard.
+## Troubleshooting & Bug Reports
+
+When reporting a connection issue, missing entity, or service error, attaching a debug log gives us the details needed to reproduce and fix the problem quickly.
+
+### Enable Debug Logging
+
+1. Go to **Settings -> Devices & Services -> Armadarr** and click **Enable debug logging**.
+2. Reproduce the issue (wait 1-2 poll cycles or trigger the failing action).
+3. Click **Disable debug logging** - Home Assistant will automatically download the filtered log file.
+
+Alternatively, add this to `configuration.yaml` and restart Home Assistant:
+
+```yaml
+logger:
+  logs:
+    custom_components.armadarr: debug
+    pyarr: debug
+```
+
+> Please redact your API keys and any private hostnames before posting logs publicly, then attach them to a [Bug Report](https://github.com/totaldebug/armadarr/issues/new?assignees=&labels=type%2Fbug&template=bug.yml).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Development
+
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management, [pytest](https://docs.pytest.org/) for tests, and [pre-commit](https://pre-commit.com/) (`ruff`, `mypy`, `codespell`) for code quality.
+
+```bash
+git clone https://github.com/totaldebug/armadarr.git
+cd armadarr
+uv sync --all-groups
+uv run pytest tests
+```
+
+To regenerate branding assets after editing source PNGs in `assets/branding/`:
+
+```bash
+uv run python assets/branding/build_assets.py
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- ROADMAP -->
+## Roadmap
+
+See the [open issues](https://github.com/totaldebug/armadarr/issues) and [feature requests](https://github.com/totaldebug/armadarr/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Ffeature) for a full list of proposed features and known issues.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Sponsor
+
+My projects aren't possible without the support of the community, please consider donating a small amount to keep these projects alive.
+
+[![Sponsor][sponsor-shield]][sponsor-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- CONTRIBUTING -->
 ## Contributing
 
-Got something you would like to add? Check out the [contributing guide](CONTRIBUTING.md).
+Contributions, blueprints, and pull requests are welcome.
+See the [contributing guide](CONTRIBUTING.md) and the [Development](#development) section to set up a local environment.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- LICENSE -->
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+[![MIT License][license-shield]][license-url]
+
+* Copyright © [Total Debug](https://totaldebug.uk).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -228,6 +295,7 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 * [Discord](https://discord.gg/6fmekudc8Q)
 * [Discussions](https://github.com/totaldebug/armadarr/discussions)
+* [Issues](https://github.com/totaldebug/armadarr/issues)
 * [Project Link](https://github.com/totaldebug/armadarr)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -235,12 +303,16 @@ Distributed under the MIT License. See `LICENSE` for more information.
 <!-- ACKNOWLEDGMENTS -->
 ## Acknowledgments
 
-* [pyarr](https://github.com/totaldebug/pyarr) - The library powering this integration.
+Below is a list of projects and resources that power or complement Armadarr.
+
+* [pyarr](https://github.com/totaldebug/pyarr) - The async Python client powering this integration.
+* [Armadarr Card](https://github.com/totaldebug/armadarr-card) - Companion Lovelace card for upcoming and wanted media.
 * [Home Assistant](https://www.home-assistant.io/) - The best home automation platform.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- MARKDOWN LINKS & IMAGES -->
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 [release-shield]: https://img.shields.io/github/v/release/totaldebug/armadarr?color=ff7034&label=Release&sort=semver&style=flat-square
 [release-url]: https://github.com/totaldebug/armadarr/releases
 [contributors-shield]: https://img.shields.io/github/contributors/totaldebug/armadarr.svg?style=flat-square
@@ -255,17 +327,22 @@ Distributed under the MIT License. See `LICENSE` for more information.
 [license-url]: https://github.com/totaldebug/armadarr/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=flat-square&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/marksie1988
-[codecov-shield]: https://img.shields.io/codecov/c/github/totaldebug/armadarr?style=flat-square
+[hacs-shield]: https://img.shields.io/badge/Open%20in-Marketplace-orange.svg?style=flat-square&logo=homeassistantcommunitystore&logoColor=white
+[hacs-url]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=totaldebug&repository=armadarr&category=integration
+[my-hacs-shield]: https://img.shields.io/badge/Open%20in%20Home%20Assistant-Add%20to%20Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white
 
 [gh-last-release-date]: https://img.shields.io/github/release-date/totaldebug/armadarr?style=flat-square&label=Last%20Release%20Date&logo=github&logoColor=white
 [gh-last-commit]: https://img.shields.io/github/last-commit/totaldebug/armadarr.svg?style=flat-square&logo=github&label=Last%20Commit&logoColor=white
 
-[lines]: https://img.shields.io/tokei/lines/github/totaldebug/armadarr?style=flat-square
-[lines-url]: https://github.com/totaldebug/armadarr
+[codecov-shield]: https://img.shields.io/codecov/c/github/totaldebug/armadarr?style=flat-square
 [code-size]: https://img.shields.io/github/languages/code-size/totaldebug/armadarr?style=flat-square
 
-[python]: https://img.shields.io/badge/Python-blue?style=flat-square&logo=Python&logoColor=white
+[sponsor-shield]: https://img.shields.io/badge/sponsor-000?style=flat-square&logo=githubsponsors&logoColor=red
+[sponsor-url]: https://github.com/sponsors/marksie1988
+
+[python-shield]: https://img.shields.io/badge/Python-3.14+-3776AB?style=flat-square&logo=python&logoColor=white
 [python-url]: https://www.python.org/
-[home-assistant]: https://img.shields.io/badge/Home%20Assistant-blue?style=flat-square&logo=home-assistant&logoColor=white
-[home-assistant-url]: https://www.home-assistant.io/
-[armadarr-card-url]: https://github.com/totaldebug/armadarr-card
+[ha-shield]: https://img.shields.io/badge/Home%20Assistant-41BDF5?style=flat-square&logo=homeassistant&logoColor=white
+[ha-url]: https://www.home-assistant.io/
+[pyarr-shield]: https://img.shields.io/badge/pyarr-000?style=flat-square&logo=github&logoColor=white
+[pyarr-url]: https://github.com/totaldebug/pyarr
