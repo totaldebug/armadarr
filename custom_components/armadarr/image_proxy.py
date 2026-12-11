@@ -8,7 +8,6 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
-import httpx
 from aiohttp import web
 from homeassistant.helpers.http import HomeAssistantView
 from homeassistant.helpers.httpx_client import get_async_client
@@ -111,20 +110,20 @@ class ArmadarrImageProxyView(HomeAssistantView):
         upstream_url = f"{base_url}{path}"
 
         try:
-            response = await client.get(
+            response: Any = await client.get(
                 upstream_url,
                 headers=headers,
                 follow_redirects=True,
                 timeout=15.0,
             )
-        except httpx.HTTPError as err:
+        except Exception as err:  # noqa: BLE001
             LOGGER.debug("Armadarr image proxy failed for %s: %s", entry_id, err)
             return web.Response(status=HTTPStatus.BAD_GATEWAY)
 
         return self._build_image_response(response)
 
     @staticmethod
-    def _build_image_response(response: httpx.Response) -> web.Response:
+    def _build_image_response(response: Any) -> web.Response:
         """Validate upstream status, content-type, and size before returning bytes."""
         if response.status_code != HTTPStatus.OK:
             return web.Response(status=HTTPStatus.NOT_FOUND)
