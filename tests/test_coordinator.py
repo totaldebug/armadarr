@@ -57,14 +57,14 @@ MEDIA_APPS = ["Sonarr", "Radarr", "Lidarr", "Readarr", "Whisparr"]
 # How many wanted records _stub_request hands back.
 WANTED_RECORDS = 2
 
-# The data key each media app's daily update fills. Whisparr is movie-based, so
-# it reports movies like Radarr rather than series like Sonarr.
+# The data key each media app's daily update fills. Whisparr V2 forks Sonarr v3,
+# so it reports series rather than movies.
 DAILY_KEY = {
     "Sonarr": "series",
     "Radarr": "movies",
     "Lidarr": "artists",
     "Readarr": "authors",
-    "Whisparr": "movies",
+    "Whisparr": "series",
 }
 
 
@@ -179,15 +179,14 @@ async def test_daily_update_populates_the_right_media_key(
     assert len(data["wanted"]) == WANTED_RECORDS
 
 
-async def test_whisparr_daily_update_asks_for_movies_not_series(
+async def test_whisparr_daily_update_asks_for_series_not_movies(
     hass: HomeAssistant,
 ) -> None:
     """
-    Whisparr's daily update must hit the movie endpoint with movie parameters.
+    Whisparr V2's daily update must hit the series endpoint with series parameters.
 
-    Beyond the endpoint itself, the wanted query used to sort by airDateUtc and
-    ask for includeSeries, both of which are episode concepts Whisparr has no
-    field for. It now sorts by releaseDate and asks for includeMovie.
+    pyarr 7.0.0 models Whisparr V2 ("Eros") on Sonarr's series/episode API, so
+    wanted queries sort by airDateUtc and pass includeSeries.
     """
     entry, client = _entry(hass, "Whisparr")
     coordinator = DailyCoordinator(hass, entry)
@@ -203,14 +202,15 @@ async def test_whisparr_daily_update_asks_for_movies_not_series(
         data = await coordinator._async_update_data()
 
     paths = [path for path, _ in requested]
-    assert "movie" in paths
-    assert "series" not in paths
-    assert data["movies"] is not None
+    assert "series" in paths
+    assert "movie" not in paths
+    assert data["series"] is not None
 
     wanted_params = [
         params for path, params in requested if path == "wanted/missing" and params
     ]
-    sorted_query = next(p for p in wanted_params if "sortKey" in p)
-    assert sorted_query["sortKey"] == "releaseDate"
-    assert sorted_query.get("includeMovie") is True
-    assert "includeSeries" not in sorted_query
+    assert len(wanted_params) == 1
+    sorted_query = wanted_params[0]
+    assert sorted_query["sortKey"] == "airDateUtc"
+    assert sorted_query.get("includeSeries") is True
+    assert "includeMovie" not in sorted_query

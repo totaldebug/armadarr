@@ -171,11 +171,11 @@ Useful guides:
 | --- | --- | --- |
 | **Sonarr** | TV series management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
 | **Radarr** | Movie management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
-| **Whisparr** | Movie management | Same movie sensor, calendar, and `add_movie` / `lookup_movie` capabilities as Radarr. |
+| **Whisparr** | Series / scene management | Same series/episode sensor, calendar, and `add_series` / `lookup_series` capabilities as Sonarr (Whisparr V2 via `pyarr>=7.0.1`). |
 | **Lidarr** | Music management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
 | **Readarr** | Book management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
 | **Prowlarr** | Indexer management | Indexer stats, indexer errors sensor, `Sync App Indexers` button, `sync_indexers` service. |
-| **Bazarr** | Subtitle management | Subtitle sensors and `Search Missing Subtitles` button (no update or backup endpoints). |
+| **Bazarr** | Subtitle management | Connectivity sensor and `Search Missing Subtitles` button (no update or backup endpoints). |
 | **Dispatcharr** | Stream / EPG / plugin management | Stream, channel, EPG, M3U, and plugin controls (`refresh_m3u`, `refresh_epg`, `run_plugin`, `proxy_action`). |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -189,19 +189,19 @@ Actions are registered conditionally based on the application types you have con
 * **`armadarr.system_task`** - Execute any system command or scheduled task by name (e.g. `RssSync`, `Backup`) or numeric task ID.
 * **`armadarr.search_missing`** - Trigger an app-aware search for missing media.
 * **`armadarr.search_item`** - Trigger a search for a specific episode, movie, album, or book by `item_id`.
-* **`armadarr.delete_queue_item`** - Remove an item from the download queue by `item_id`.
+* **`armadarr.delete_queue_item`** - Remove an item from the download queue by `item_id` (with optional `remove_from_client`, `blocklist`, and `skip_redownload` flags).
 * **`armadarr.get_config_data`** - Retrieve quality profiles, metadata profiles, and root folders for an instance.
 
 ### Media Management & Lookup Actions
 
 Add actions automatically look up an item by title when an external ID is omitted; if multiple matches are returned, an error lists the available options.
 
-* **Add Media:** `armadarr.add_series` (Sonarr), `armadarr.add_movie` (Radarr / Whisparr), `armadarr.add_artist` (Lidarr), `armadarr.add_author` (Readarr).
-* **Lookup Media:** `armadarr.lookup_series` (TheTVDB), `armadarr.lookup_movie` (TMDB), `armadarr.lookup_artist` (MusicBrainz), `armadarr.lookup_author` (Readarr).
+* **Add Media:** `armadarr.add_series` (Sonarr / Whisparr), `armadarr.add_movie` (Radarr), `armadarr.add_artist` (Lidarr), `armadarr.add_author` (Readarr).
+* **Lookup Media:** `armadarr.lookup_series` (Sonarr / Whisparr), `armadarr.lookup_movie` (TMDB), `armadarr.lookup_artist` (MusicBrainz), `armadarr.lookup_author` (Readarr).
 
 ### App-Specific Actions
 
-* **Prowlarr / Dispatcharr:** `armadarr.sync_indexers`
+* **Prowlarr:** `armadarr.sync_indexers`
 * **Dispatcharr:** `armadarr.refresh_m3u`, `armadarr.refresh_epg`, `armadarr.run_plugin`, `armadarr.proxy_action` (`change_stream`, `next_stream`, `stop_stream`).
 
 ### Script Blueprints
