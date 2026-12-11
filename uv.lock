@@ -314,7 +314,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.10.0" },
-    { name = "pyarr", specifier = ">=7.0.0" },
+    { name = "pyarr", specifier = ">=7.0.1" },
 ]
 
 [package.metadata.requires-dev]

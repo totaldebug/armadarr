@@ -171,7 +171,7 @@ Useful guides:
 | --- | --- | --- |
 | **Sonarr** | TV series management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
 | **Radarr** | Movie management | Sensors, binary sensors, buttons, calendar, lookup/add services, blueprints. |
-| **Whisparr** | Series / scene management | Same series/episode sensor, calendar, and `add_series` / `lookup_series` capabilities as Sonarr (Whisparr V2 via `pyarr>=7.0.0`). |
+| **Whisparr** | Series / scene management | Same series/episode sensor, calendar, and `add_series` / `lookup_series` capabilities as Sonarr (Whisparr V2 via `pyarr>=7.0.1`). |
 | **Lidarr** | Music management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
 | **Readarr** | Book management | Sensors, binary sensors, buttons, calendar, lookup/add services, metadata profiles, blueprints. |
 | **Prowlarr** | Indexer management | Indexer stats, indexer errors sensor, `Sync App Indexers` button, `sync_indexers` service. |
