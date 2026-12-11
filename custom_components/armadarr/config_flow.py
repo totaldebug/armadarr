@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import voluptuous as vol
+import probatio
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector
@@ -72,25 +72,25 @@ class ArmadarrFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(CONF_APP_TYPE): selector.SelectSelector(
+                    probatio.Required(CONF_APP_TYPE): selector.SelectSelector(
                         selector.SelectSelectorConfig(
                             options=APP_TYPES,
                             mode=selector.SelectSelectorMode.DROPDOWN,
                         ),
                     ),
-                    vol.Required(CONF_URL): selector.TextSelector(
+                    probatio.Required(CONF_URL): selector.TextSelector(
                         selector.TextSelectorConfig(
                             type=selector.TextSelectorType.URL,
                         ),
                     ),
-                    vol.Required(CONF_API_KEY): selector.TextSelector(
+                    probatio.Required(CONF_API_KEY): selector.TextSelector(
                         selector.TextSelectorConfig(
                             type=selector.TextSelectorType.PASSWORD,
                         ),
                     ),
-                    vol.Optional(
+                    probatio.Optional(
                         CONF_VERIFY_SSL, default=True
                     ): selector.BooleanSelector(),
                 },
@@ -109,16 +109,16 @@ class ArmadarrFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="options",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Optional(
+                    probatio.Optional(
                         CONF_UPCOMING_DAYS, default=DEFAULT_UPCOMING_DAYS
                     ): selector.NumberSelector(
                         selector.NumberSelectorConfig(
                             min=1, max=365, mode=selector.NumberSelectorMode.BOX
                         )
                     ),
-                    vol.Optional(
+                    probatio.Optional(
                         CONF_WANTED_COUNT, default=DEFAULT_WANTED_COUNT
                     ): selector.NumberSelector(
                         selector.NumberSelectorConfig(
@@ -211,7 +211,7 @@ class ArmadarrOptionsFlowHandler(config_entries.OptionsFlow):
         if app_type in MEDIA_APPS:
             schema_dict.update(
                 {
-                    vol.Optional(
+                    probatio.Optional(
                         CONF_UPCOMING_DAYS,
                         default=self.config_entry.options.get(
                             CONF_UPCOMING_DAYS,
@@ -224,7 +224,7 @@ class ArmadarrOptionsFlowHandler(config_entries.OptionsFlow):
                             min=1, max=365, mode=selector.NumberSelectorMode.BOX
                         )
                     ),
-                    vol.Optional(
+                    probatio.Optional(
                         CONF_WANTED_COUNT,
                         default=self.config_entry.options.get(
                             CONF_WANTED_COUNT,
@@ -245,5 +245,5 @@ class ArmadarrOptionsFlowHandler(config_entries.OptionsFlow):
 
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(schema_dict),
+            data_schema=probatio.Schema(schema_dict),
         )

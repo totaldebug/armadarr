@@ -46,7 +46,7 @@ from .schemas import (
 )
 
 if TYPE_CHECKING:
-    import voluptuous as vol
+    import probatio
     from homeassistant.core import HomeAssistant
 
 
@@ -56,7 +56,7 @@ async def async_setup_services(hass: HomeAssistant, app_type: str) -> None:
     def _register(
         name: str,
         handler: Any,
-        schema: vol.Schema,
+        schema: probatio.Schema,
         response: SupportsResponse = SupportsResponse.NONE,
     ) -> None:
         if not hass.services.has_service(DOMAIN, name):
