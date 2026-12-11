@@ -159,9 +159,11 @@ Useful guides:
 
 ### Home Assistant Versions
 
-| Armadarr Version | HA Version | Notes |
-| --- | --- | --- |
-| v0.4.0+ | 2026.3.2 Upwards | Minimum supported Home Assistant version (`hacs.json`); requires HACS `2.0.5+`. |
+| Armadarr Version | Home Assistant Version | Validation Engine | Notes |
+| --- | --- | --- | --- |
+| `>= 0.5.0` | `>= 2026.10.0` | `probatio` | Migrated config flow and service schemas to `probatio` (`hacs.json`; requires HACS `2.0.5+`). |
+| `0.3.0 – 0.4.1` | `2026.6.0 – 2026.9.x` | `voluptuous` | Legacy `voluptuous` schemas; upgrade to `>= 0.5.0` on HA `2026.10+`. |
+| `0.1.0 – 0.2.0` | `>= 2026.3.2` | `voluptuous` | Initial releases. |
 
 ### Supported Applications
 
@@ -186,7 +188,7 @@ Actions are registered conditionally based on the application types you have con
 
 * **`armadarr.system_task`** - Execute any system command or scheduled task by name (e.g. `RssSync`, `Backup`) or numeric task ID.
 * **`armadarr.search_missing`** - Trigger an app-aware search for missing media.
-* **`armadarr.search_item`** - Trigger a search for a specific episode, movie, artist, or author by `item_id`.
+* **`armadarr.search_item`** - Trigger a search for a specific episode, movie, album, or book by `item_id`.
 * **`armadarr.delete_queue_item`** - Remove an item from the download queue by `item_id`.
 * **`armadarr.get_config_data`** - Retrieve quality profiles, metadata profiles, and root folders for an instance.
 
