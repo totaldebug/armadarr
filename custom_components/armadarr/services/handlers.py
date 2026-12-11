@@ -83,13 +83,13 @@ async def async_handle_search_missing(hass: HomeAssistant, call: ServiceCall) ->
     app_type = _validate_app_type(entry, MEDIA_APPS)
     client = entry.runtime_data.client
 
-    command = "MissingSeriesSearch"
+    command = "MissingEpisodeSearch"
     if app_type in ["Radarr", "Whisparr"]:
         command = "MissingMoviesSearch"
     elif app_type == "Lidarr":
-        command = "ArtistSearch"
+        command = "MissingAlbumSearch"
     elif app_type == "Readarr":
-        command = "AuthorSearch"
+        command = "MissingBookSearch"
 
     await client.command.execute(name=command)
 
@@ -339,18 +339,18 @@ async def async_handle_search_item(hass: HomeAssistant, call: ServiceCall) -> No
     if app_type == "Sonarr":
         await client.command.execute(name="EpisodeSearch", episodeIds=[item_id])
     elif app_type in ["Radarr", "Whisparr"]:
-        await client.command.execute(name="MovieSearch", movieIds=[item_id])
+        await client.command.execute(name="MoviesSearch", movieIds=[item_id])
     elif app_type == "Lidarr":
-        await client.command.execute(name="ArtistSearch", artistIds=[item_id])
+        await client.command.execute(name="AlbumSearch", albumIds=[item_id])
     elif app_type == "Readarr":
-        await client.command.execute(name="AuthorSearch", authorIds=[item_id])
+        await client.command.execute(name="BookSearch", bookIds=[item_id])
 
 
 async def async_handle_sync_indexers(hass: HomeAssistant, call: ServiceCall) -> None:
     """Handle sync indexers service call."""
     entry_id = call.data["entry_id"]
     client = await async_get_client(hass, entry_id, INDEXER_APPS)
-    await client.command.execute(name="AppIndexerSync")
+    await client.command.execute(name="ApplicationIndexerSync")
 
 
 async def async_handle_dispatcharr_refresh_m3u(

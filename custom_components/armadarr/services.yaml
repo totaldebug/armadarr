@@ -297,7 +297,7 @@ delete_queue_item:
 
 search_item:
   name: Search Item
-  description: Trigger a search for a specific item (episode, movie, artist, author).
+  description: Trigger a search for a specific item (episode, movie, album, book).
   fields:
     entry_id:
       name: Integration ID
