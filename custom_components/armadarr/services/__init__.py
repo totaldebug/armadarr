@@ -103,11 +103,6 @@ async def async_setup_services(hass: HomeAssistant, app_type: str) -> None:
         ],
         "Dispatcharr": [
             (
-                "sync_indexers",
-                partial(async_handle_sync_indexers, hass),
-                SCHEMA_BASE,
-            ),
-            (
                 "refresh_m3u",
                 partial(async_handle_dispatcharr_refresh_m3u, hass),
                 SCHEMA_DISPATCHARR_REFRESH_M3U,
@@ -181,8 +176,8 @@ async def async_setup_services(hass: HomeAssistant, app_type: str) -> None:
             ),
         ],
     }
-    # Whisparr exposes pyarr's `movie` component, so it gets Radarr's services.
-    app_services["Whisparr"] = app_services["Radarr"]
+    # Whisparr V2 exposes pyarr's `series` component (Sonarr v3 fork).
+    app_services["Whisparr"] = app_services["Sonarr"]
 
     for service_info in app_services.get(app_type, []):
         _register(*service_info)

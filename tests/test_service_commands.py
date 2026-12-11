@@ -84,7 +84,7 @@ def _entry_with_client(
     [
         ("Sonarr", {"name": "EpisodeSearch", "episodeIds": [SAMPLE_ITEM_ID]}),
         ("Radarr", {"name": "MoviesSearch", "movieIds": [SAMPLE_ITEM_ID]}),
-        ("Whisparr", {"name": "MoviesSearch", "movieIds": [SAMPLE_ITEM_ID]}),
+        ("Whisparr", {"name": "EpisodeSearch", "episodeIds": [SAMPLE_ITEM_ID]}),
         ("Lidarr", {"name": "AlbumSearch", "albumIds": [SAMPLE_ITEM_ID]}),
         ("Readarr", {"name": "BookSearch", "bookIds": [SAMPLE_ITEM_ID]}),
     ],
@@ -118,7 +118,7 @@ async def test_search_item_sends_valid_command_payload(
     [
         ("Sonarr", "MissingEpisodeSearch"),
         ("Radarr", "MissingMoviesSearch"),
-        ("Whisparr", "MissingMoviesSearch"),
+        ("Whisparr", "MissingEpisodeSearch"),
         ("Lidarr", "MissingAlbumSearch"),
         ("Readarr", "MissingBookSearch"),
     ],

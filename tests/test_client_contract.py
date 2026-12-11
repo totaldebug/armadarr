@@ -70,8 +70,8 @@ DISPATCHARR_PATHS = [
     "hdhr.get_devices",
 ]
 
-# DailyCoordinator and the add/lookup services, per app. Whisparr is
-# movie-based, so it takes Radarr's paths rather than Sonarr's.
+# DailyCoordinator and the add/lookup services, per app. Whisparr V2 forks
+# Sonarr v3, so pyarr 7.0.0 models it with `series` rather than `movie`.
 DAILY_PATHS = {
     "Sonarr": ["series.get", "series.add", "series.lookup", "wanted.get"],
     "Radarr": ["movie.get", "movie.add", "movie.lookup", "wanted.get"],
@@ -89,7 +89,7 @@ DAILY_PATHS = {
         "wanted.get",
         "metadata_profile.get",
     ],
-    "Whisparr": ["movie.get", "movie.add", "movie.lookup", "wanted.get"],
+    "Whisparr": ["series.get", "series.add", "series.lookup", "wanted.get"],
 }
 
 
@@ -199,23 +199,19 @@ def test_bazarr_exposes_real_wanted_endpoints_not_yet_used() -> None:
     assert not hasattr(client, "wanted")
 
 
-def test_whisparr_is_movie_based_not_series_based() -> None:
+def test_whisparr_is_series_based_not_movie_based() -> None:
     """
-    Whisparr must be treated as Radarr-shaped, never Sonarr-shaped.
+    Whisparr V2 must be treated as Sonarr-shaped on pyarr 7.0.0+.
 
-    Whisparr models scenes as movies and exposes `movie`, never `series`, in
-    both pyarr 6.6.0 and 6.8.0. The integration used to group Whisparr with
-    Sonarr throughout, so every Whisparr daily update raised AttributeError on
-    `client.series.get()` and no daily sensor ever populated.
-
-    This pins the reason the grouping is what it is, so a future change that
-    moves Whisparr back alongside Sonarr fails here.
+    Whisparr V2 ("Eros") forks Sonarr v3 and exposes ``series`` and ``episode``
+    rather than ``movie``. This pins the pyarr 7.0.0 contract so a future
+    mismatch fails here immediately.
     """
     client = AsyncWhisparr("http://localhost", "test-api-key")
 
-    assert not hasattr(client, "series")
-    assert not hasattr(client, "episode")
-    assert hasattr(client, "movie")
+    assert hasattr(client, "series")
+    assert hasattr(client, "episode")
+    assert not hasattr(client, "movie")
 
 
 def test_lidarr_and_readarr_both_serve_metadata_profiles() -> None:

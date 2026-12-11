@@ -6,7 +6,12 @@ from homeassistant.helpers import config_validation as cv
 SCHEMA_BASE = probatio.Schema({probatio.Required("entry_id"): cv.string})
 SCHEMA_SYSTEM_TASK = SCHEMA_BASE.extend({probatio.Required("task"): cv.string})
 SCHEMA_DELETE_QUEUE_ITEM = SCHEMA_BASE.extend(
-    {probatio.Required("item_id"): cv.positive_int}
+    {
+        probatio.Required("item_id"): cv.positive_int,
+        probatio.Optional("remove_from_client"): cv.boolean,
+        probatio.Optional("blocklist"): cv.boolean,
+        probatio.Optional("skip_redownload"): cv.boolean,
+    }
 )
 SCHEMA_LOOKUP = SCHEMA_BASE.extend({probatio.Required("term"): cv.string})
 SCHEMA_SEARCH_ITEM = SCHEMA_BASE.extend({probatio.Required("item_id"): cv.positive_int})
@@ -14,6 +19,8 @@ SCHEMA_ADD_BASE = SCHEMA_BASE.extend(
     {
         probatio.Required("quality_profile_id"): cv.positive_int,
         probatio.Required("root_folder_path"): cv.string,
+        probatio.Optional("monitored"): cv.boolean,
+        probatio.Optional("search_for_missing"): cv.boolean,
     }
 )
 SCHEMA_ADD_SERIES = SCHEMA_ADD_BASE.extend(

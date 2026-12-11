@@ -85,20 +85,20 @@ async def test_series_service_rejects_a_radarr_entry(hass: HomeAssistant) -> Non
     assert entry.entry_id in message
 
 
-async def test_whisparr_is_accepted_by_movie_services(hass: HomeAssistant) -> None:
+async def test_whisparr_is_accepted_by_series_services(hass: HomeAssistant) -> None:
     """
-    Whisparr must be allowed wherever Radarr is.
+    Whisparr V2 must be allowed wherever Sonarr is.
 
-    Whisparr is movie-based and exposes pyarr's `movie` component, so the movie
-    services are exactly the ones it can serve.
+    pyarr 7.0.0 models Whisparr V2 with Sonarr's ``series`` component, so the
+    series services are the ones it can serve.
     """
     entry = _entry(hass, "Whisparr")
 
-    assert await async_get_client(hass, entry.entry_id, MOVIE_APPS) == (
+    assert await async_get_client(hass, entry.entry_id, SERIES_APPS) == (
         "sentinel-client"
     )
-    assert "Whisparr" in MOVIE_APPS
-    assert "Whisparr" not in SERIES_APPS
+    assert "Whisparr" in SERIES_APPS
+    assert "Whisparr" not in MOVIE_APPS
 
 
 @pytest.mark.parametrize("app_type", ["Bazarr", "Prowlarr", "Dispatcharr"])

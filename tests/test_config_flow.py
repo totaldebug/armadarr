@@ -175,13 +175,12 @@ async def test_test_connection_passes_verify_ssl_to_session(
     hass: HomeAssistant, verify_ssl: bool
 ) -> None:
     """
-    The verify_ssl choice must reach async_get_clientsession.
+    The verify_ssl choice must reach get_async_client.
 
     pyarr only honours verify_ssl when it creates its own session; when a
     caller-supplied session is injected the flag is ignored. So the toggle only
-    takes effect if we request the correctly-configured session from Home
-    Assistant. Regression test for the "Verify SSL disabled but still get
-    SSLCertVerificationError" report.
+    takes effect if we request the correctly-configured httpx client from Home
+    Assistant.
     """
     handler = ArmadarrFlowHandler()
     handler.hass = hass
@@ -191,10 +190,10 @@ async def test_test_connection_passes_verify_ssl_to_session(
 
     with (
         patch(
-            "custom_components.armadarr.config_flow.async_get_clientsession"
+            "custom_components.armadarr.config_flow.get_async_client"
         ) as mock_get_session,
         patch(
-            "custom_components.armadarr.config_flow.AsyncRadarr",
+            "custom_components.armadarr.config_flow.build_client",
             return_value=mock_client,
         ),
     ):
