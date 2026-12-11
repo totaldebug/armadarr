@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.0.0](https://github.com/totaldebug/armadarr/compare/v0.4.1...v1.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* upgrade to pyarr 7.0.0, add signed image proxy, and expose WebSocket API
+* Requires Home Assistant 2026.10.0 or newer (schema validation migrated from voluptuous to probatio).
+
+### Features
+
+* **brand:** add redesigned Armadarr logo assets and HA brand files ([e0db786](https://github.com/totaldebug/armadarr/commit/e0db7869da93b39815d8475c2d399cbe8ed17ae4))
+* **brand:** add redesigned logo assets, HA brand files, and updated README ([001225f](https://github.com/totaldebug/armadarr/commit/001225f31bfed316a93d2c84d68d68de9c7531d3))
+* **lidarr:** return metadata profiles from get_config_data ([9ad2d78](https://github.com/totaldebug/armadarr/commit/9ad2d780482c560f579972a18e01368542702ce4))
+* **lidarr:** return metadata profiles from get_config_data ([176f611](https://github.com/totaldebug/armadarr/commit/176f6111f77f55a3f7a9be44da7a9cdb02311d25))
+* upgrade to pyarr 7.0.0, add signed image proxy, and expose WebSocket API ([ef60e77](https://github.com/totaldebug/armadarr/commit/ef60e77818f3721af3d67af65cb0d403562e2c71))
+
+
+### Bug Fixes
+
+* **image_proxy:** support both httpx and HA 2026.12 httpx2 responses ([e4cd2aa](https://github.com/totaldebug/armadarr/commit/e4cd2aac7cd1d3e4f0a008cb0fef1a384ea63dcd))
+* **services:** use valid *arr command names and payloads ([5e0a11e](https://github.com/totaldebug/armadarr/commit/5e0a11e36bf4b506ff0d46db2b74344a064eb76c))
+* **services:** use valid *arr command names and payloads ([7f787ea](https://github.com/totaldebug/armadarr/commit/7f787eaf614650daa53a3d05672037a4a2d0d572))
+
+
+### Documentation
+
+* **readme:** align README layout and style with lumen ([9c19369](https://github.com/totaldebug/armadarr/commit/9c19369bcf69a197c1ec3334a8893461f3000e18))
+
+
+### Code Refactoring
+
+* migrate schemas from voluptuous to probatio ([5c72146](https://github.com/totaldebug/armadarr/commit/5c7214620793611f9f726f11d44a1f25a0c1554e))
+
 ## [0.4.1](https://github.com/totaldebug/armadarr/compare/v0.4.0...v0.4.1) (2026-08-21)
 
 
