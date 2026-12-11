@@ -21,7 +21,11 @@
 <br />
 <div align="center">
   <a href="https://github.com/totaldebug/armadarr">
-    <img src="brand/logo.png" alt="Logo" width="400">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/totaldebug/armadarr/main/assets/branding/assets/logo.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/totaldebug/armadarr/main/assets/branding/assets/logo-light.png">
+      <img src="https://raw.githubusercontent.com/totaldebug/armadarr/main/assets/branding/assets/logo.png" alt="Armadarr Logo" width="450">
+    </picture>
   </a>
 
   <h3 align="center">Armadarr</h3>
